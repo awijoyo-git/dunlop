@@ -500,12 +500,12 @@ function togglePasswordVisibility() {
 }
 
 // ==========================================================================
-// DATA LOADING & MULTI-PERIOD SUPPORT (11 PERIODS: DES 2025 - OKT 2026)
+// DATA LOADING & MULTI-PERIOD SUPPORT (12 PERIODS: DES 2025 - NOV 2026)
 // ==========================================================================
 
-const LATEST_PERIOD_KEY = '2026-10';
+const LATEST_PERIOD_KEY = '2026-11';
 let activePeriodKey = getSafeStorage('local', 'dunlop_active_period');
-if (!activePeriodKey || activePeriodKey === '2026-09') {
+if (!activePeriodKey || activePeriodKey === '2026-09' || activePeriodKey === '2026-10') {
   activePeriodKey = LATEST_PERIOD_KEY;
   setSafeStorage('local', 'dunlop_active_period', LATEST_PERIOD_KEY);
 }
@@ -631,8 +631,9 @@ function getPeriodData(key) {
 
   // 2. Global script dataset fallbacks
   let res = null;
-  if (key === '2026-10' && window.PIUTANG_DATA_OKT2026) res = window.PIUTANG_DATA_OKT2026;
-  else if (key === '2026-09' && window.PIUTANG_DATA) res = window.PIUTANG_DATA;
+  if (key === '2026-11' && window.PIUTANG_DATA_NOV2026) res = window.PIUTANG_DATA_NOV2026;
+  else if (key === '2026-10' && window.PIUTANG_DATA_OKT2026) res = window.PIUTANG_DATA_OKT2026;
+  else if (key === '2026-09' && window.PIUTANG_DATA_SEP2026) res = window.PIUTANG_DATA_SEP2026;
   else if (key === '2026-08' && window.PIUTANG_DATA_AGS2026) res = window.PIUTANG_DATA_AGS2026;
   else if (key === '2026-07' && window.PIUTANG_DATA_JUL2026) res = window.PIUTANG_DATA_JUL2026;
   else if (key === '2026-06' && window.PIUTANG_DATA_JUN2026) res = window.PIUTANG_DATA_JUN2026;
@@ -649,6 +650,7 @@ function getPeriodData(key) {
 }
 
 function getPreviousPeriodData(key) {
+  if (key === '2026-11') return getPeriodData('2026-10');
   if (key === '2026-10') return getPeriodData('2026-09');
   if (key === '2026-09') return getPeriodData('2026-08');
   if (key === '2026-08') return getPeriodData('2026-07');
@@ -672,7 +674,7 @@ function getInvoiceHistoryMaster() {
   const datasets = [];
 
   // Collect all available official and custom datasets in chronological sequence
-  const periods = ['2025-12', '2026-01', '2026-02', '2026-03', '2026-04', '2026-05', '2026-06', '2026-07', '2026-08', '2026-09', '2026-10'];
+  const periods = ['2025-12', '2026-01', '2026-02', '2026-03', '2026-04', '2026-05', '2026-06', '2026-07', '2026-08', '2026-09', '2026-10', '2026-11'];
   periods.forEach(p => {
     const ds = getPeriodData(p);
     if (ds && ds.stores && ds.stores.length > 0) {
@@ -2650,8 +2652,8 @@ const INDO_MONTH_SHORT = [
 ];
 
 let ownerPeriodPreset = '6m';
-let ownerStartMonth = '2026-05';
-let ownerEndMonth = '2026-10';
+let ownerStartMonth = '2026-06';
+let ownerEndMonth = '2026-11';
 let agingValueChartMode = 'stacked';
 
 function formatShortRupiah(num) {
@@ -2698,7 +2700,7 @@ function showOwnerView(updateUrl = true) {
 
 function getMonthlyHistoricalData() {
   const storeDatasets = [];
-  ['2025-12', '2026-01', '2026-02', '2026-03', '2026-04', '2026-05', '2026-06', '2026-07', '2026-08', '2026-09', '2026-10'].forEach(k => {
+  ['2025-12', '2026-01', '2026-02', '2026-03', '2026-04', '2026-05', '2026-06', '2026-07', '2026-08', '2026-09', '2026-10', '2026-11'].forEach(k => {
     const ds = getPeriodData(k);
     if (ds && ds.stores) storeDatasets.push(ds);
   });
@@ -2748,7 +2750,7 @@ function getMonthlyHistoricalData() {
     }
   });
 
-  ['2025-12', '2026-01', '2026-02', '2026-03', '2026-04', '2026-05', '2026-06', '2026-07', '2026-08', '2026-09', '2026-10'].forEach(k => {
+  ['2025-12', '2026-01', '2026-02', '2026-03', '2026-04', '2026-05', '2026-06', '2026-07', '2026-08', '2026-09', '2026-10', '2026-11'].forEach(k => {
     monthMap.set(k, true);
   });
 
